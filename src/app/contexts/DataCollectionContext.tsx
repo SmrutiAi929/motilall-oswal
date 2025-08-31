@@ -12,6 +12,8 @@ export interface DataPoint {
 
 interface DataCollectionContextValue {
   capturedData: DataPoint[];
+  currentAgentType: 'MotilalOswal';
+  switchAgentType: (agentType: 'MotilalOswal') => void;
   captureDataPoint: (dataId: string, value: string, status?: 'captured' | 'verified') => void;
   updateDataPoint: (dataId: string, updates: Partial<DataPoint>) => void;
   resetAllData: () => void;
@@ -31,19 +33,25 @@ export const useDataCollection = () => {
 };
 
 export const DataCollectionProvider: FC<PropsWithChildren> = ({ children }) => {
-  const [capturedData, setCapturedData] = useState<DataPoint[]>([
-    { id: 'patient_name', name: 'Full Name', value: null, status: 'pending' },
-    { id: 'contact_number', name: 'Contact Number (+971)', value: null, status: 'pending' },
-    { id: 'age', name: 'Age', value: null, status: 'pending' },
-    { id: 'gender', name: 'Gender', value: null, status: 'pending' },
-    { id: 'service_interest', name: 'Service Interested In', value: null, status: 'pending' },
-    { id: 'specific_concern', name: 'Specific Concern / Goal', value: null, status: 'pending' },
-    { id: 'preferred_datetime', name: 'Preferred Date & Time', value: null, status: 'pending' },
-    { id: 'doctor_preference', name: 'Doctor Preference', value: null, status: 'pending' },
-    { id: 'source_channel', name: 'How They Found Us', value: null, status: 'pending' },
-    { id: 'consent_channel', name: 'Consent for Follow-up', value: null, status: 'pending' },
-    { id: 'email_id', name: 'Email (Optional)', value: null, status: 'pending' },
-  ]);
+  // Define data fields for Motilal Oswal
+  const motilalOswalFields: DataPoint[] = [
+    { id: 'customer_name', name: 'Customer Name', value: null, status: 'pending' },
+    { id: 'ucc_number', name: 'UCC Number', value: null, status: 'pending' },
+    { id: 'confirm_email', name: 'Email Confirmation', value: null, status: 'pending' },
+    { id: 'updated_email', name: 'Updated Email', value: null, status: 'pending' },
+    { id: 'confirm_brokerage', name: 'Brokerage Confirmation', value: null, status: 'pending' },
+    { id: 'updated_brokerage', name: 'Updated Brokerage', value: null, status: 'pending' },
+    { id: 'pms_interest', name: 'PMS Interest', value: null, status: 'pending' },
+  ];
+
+  const [capturedData, setCapturedData] = useState<DataPoint[]>(motilalOswalFields);
+  const [currentAgentType, setCurrentAgentType] = useState<'MotilalOswal'>('MotilalOswal');
+
+  // Function to switch agent type and reset data (kept for compatibility)
+  const switchAgentType = (agentType: 'MotilalOswal') => {
+    setCurrentAgentType(agentType);
+    setCapturedData(motilalOswalFields);
+  };
 
   const captureDataPoint = (dataId: string, value: string, status: 'captured' | 'verified' = 'captured') => {
     console.log(`[DataCollection] Capturing ${dataId}: ${value}`);
@@ -95,6 +103,8 @@ export const DataCollectionProvider: FC<PropsWithChildren> = ({ children }) => {
 
   const value: DataCollectionContextValue = {
     capturedData,
+    currentAgentType,
+    switchAgentType,
     captureDataPoint,
     updateDataPoint,
     resetAllData,

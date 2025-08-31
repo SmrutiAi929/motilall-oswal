@@ -4,7 +4,7 @@ import "./lib/envSetup";
 // The polyfill import is removed as we are injecting the script directly.
 
 export const metadata: Metadata = {
-  title: "SingleInterface Voice Agent",
+  title: "Motilal Oswal Voice Agent",
   description: "Advanced voice agents with multilingual support.",
   icons: {
     icon: '/pragya-logo.png',

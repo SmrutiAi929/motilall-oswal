@@ -25,14 +25,14 @@ import { useLanguage } from "@/app/contexts/LanguageContext";
 import { useDataCollection } from "./contexts/DataCollectionContext";
 
 // Agent configs
-import { royalClinicScenario, royalClinicCompanyName } from "@/app/agentConfigs/royalClinic";
+import { motilalOswalScenario, motilalOswalCompanyName } from "@/app/agentConfigs/motilalOswal";
 
 import useAudioDownload from "./hooks/useAudioDownload";
 import { useHandleSessionHistory } from "./hooks/useHandleSessionHistory";
 
 // Map used by connect logic for scenarios defined via the SDK.
 const sdkScenarioMap: Record<string, RealtimeAgent[]> = {
-  RoyalClinic: royalClinicScenario,
+  MotilalOswal: motilalOswalScenario,
 };
 
 function App() {
@@ -129,23 +129,13 @@ function App() {
   useHandleSessionHistory();
 
   useEffect(() => {
-    // Always use RoyalClinic scenario
-    const finalAgentConfig = "RoyalClinic";
-    const url = new URL(window.location.toString());
-    url.searchParams.set("agentConfig", finalAgentConfig);
-    
-    // Only update URL if it's different to avoid reload loop
-    if (searchParams.get("agentConfig") !== finalAgentConfig) {
-      window.location.replace(url.toString());
-      return;
-    }
-
-    const agents = royalClinicScenario;
-    const agentKeyToUse = "royalClinic"; // Always use Royal Clinic Agent
+    // Set initial agent configuration for Motilal Oswal
+    const agents = sdkScenarioMap["MotilalOswal"];
+    const agentKeyToUse = "motilalOswal";
 
     setSelectedAgentName(agentKeyToUse);
     setSelectedAgentConfigSet(agents);
-  }, [searchParams]);
+  }, []);
 
   // REMOVED: Auto-connect logic for manual connect mode
   // Users must now manually press Connect button
@@ -203,8 +193,6 @@ function App() {
   };
 
   const connectToRealtime = async () => {
-    const agentSetKey = "RoyalClinic"; // Always use Royal Clinic
-    
     if (sessionStatus !== "DISCONNECTED") return;
     setSessionStatus("CONNECTING");
 
@@ -212,12 +200,17 @@ function App() {
       const EPHEMERAL_KEY = await fetchEphemeralKey();
       if (!EPHEMERAL_KEY) return;
 
-      // Get the agents for Royal Clinic scenario
-      const agents = sdkScenarioMap[agentSetKey];
+      // Get the agents for Motilal Oswal
+      const agents = sdkScenarioMap["MotilalOswal"];
+      if (!agents) {
+        console.error(`No agents found for scenario: MotilalOswal`);
+        setSessionStatus("DISCONNECTED");
+        return;
+      }
       
-      // Always use Royal Clinic Agent
-      const agentToUse = "royalClinic";
-      setSelectedAgentName("royalClinic");
+      // Set the agent name for Motilal Oswal
+      const agentToUse = "motilalOswal";
+      setSelectedAgentName(agentToUse);
 
       // Ensure the selectedAgentName is first so that it becomes the root
       const reorderedAgents = [...agents];
@@ -227,8 +220,8 @@ function App() {
         reorderedAgents.unshift(agent);
       }
 
-      // Always use Royal Clinic company name
-      const companyName = royalClinicCompanyName;
+      // Use the company name for Motilal Oswal
+      const companyName = motilalOswalCompanyName;
       const guardrail = createModerationGuardrail(companyName);
 
       await connect({
@@ -439,11 +432,11 @@ function App() {
     };
   }, [sessionStatus]);
 
-  const agentSetKey = "RoyalClinic"; // Always use Royal Clinic
+
   
-  // Always ensure Royal Clinic Agent is selected
+  // Always ensure the appropriate agent is selected for Motilal Oswal
   if (!selectedAgentName) {
-    setSelectedAgentName("royalClinic");
+    setSelectedAgentName("motilalOswal");
   }
 
   return (
@@ -482,7 +475,7 @@ function App() {
               className="appearance-none border border-gray-300 rounded-lg text-base px-2 py-1 pr-8 cursor-pointer font-normal focus:outline-none"
             >
               <option value="English">English</option>
-              <option value="Arabic">العربية</option>
+              <option value="Hindi">हिंदी</option>
             </select>
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2 text-gray-600">
               <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
@@ -499,22 +492,20 @@ function App() {
           </label>
           <div className="relative inline-block">
             <div className="appearance-none border border-gray-300 rounded-lg text-base px-2 py-1 pr-8 font-normal text-gray-800 bg-white">
-              Royal Clinic Dubai
+              Motilal Oswal Investment
             </div>
           </div>
 
-          {agentSetKey === 'RoyalClinic' && (
-            <div className="flex items-center ml-6">
-              <label className="flex items-center text-base gap-1 mr-2 font-medium">
-                Agent
-              </label>
-              <div className="relative inline-block">
-                <div className="appearance-none border border-gray-300 rounded-lg text-base px-2 py-1 pr-8 font-normal text-gray-800 bg-white">
-                  Royal Clinic Agent
-                </div>
+          <div className="flex items-center ml-6">
+            <label className="flex items-center text-base gap-1 mr-2 font-medium">
+              Agent
+            </label>
+            <div className="relative inline-block">
+              <div className="appearance-none border border-gray-300 rounded-lg text-base px-2 py-1 pr-8 font-normal text-gray-800 bg-white">
+                Motilal Oswal Agent
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
 

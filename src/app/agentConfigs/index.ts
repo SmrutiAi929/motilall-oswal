@@ -1,4 +1,4 @@
-import { royalClinicScenario } from './royalClinic';
+import { motilalOswalScenario } from './motilalOswal';
 
 import type { RealtimeAgent } from '@openai/agents/realtime';
 
@@ -8,8 +8,8 @@ export const allAgentSets: Record<string, RealtimeAgent[]> = {
   // SingleInterface: customerServiceRetailScenario,
   // HelloMentor: helloMentorScenario,
   // RAVIZHotel: ravizHotelScenario,
-  RoyalClinic: royalClinicScenario,
   // chatSupervisor: chatSupervisorScenario,
+  MotilalOswal: motilalOswalScenario,
 };
 
-export const defaultAgentSetKey = 'RoyalClinic';
+export const defaultAgentSetKey = 'MotilalOswal';

@@ -26,7 +26,7 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `royal-clinic-patient-data-${new Date().toISOString().split('T')[0]}.json`;
+    link.download = `motilal-oswal-customer-data-${new Date().toISOString().split('T')[0]}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -75,8 +75,12 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-500 text-white p-4 flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">Royal Clinic Data Collection</h2>
-          <p className="text-sm text-blue-200">Live Patient Onboarding</p>
+          <h2 className="text-xl font-bold">
+            Motilal Oswal Data Collection
+          </h2>
+          <p className="text-sm text-blue-200">
+            Live Investment Account Activation
+          </p>
         </div>
         <div className="flex items-center space-x-2">
           <span className="relative flex h-3 w-3">
@@ -99,14 +103,16 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
           <div className="flex items-center">
             <div className="h-10 w-10 mr-4 bg-white rounded-full flex items-center justify-center">
               <svg className="h-6 w-6 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5zM12 22c-4.75-1.19-8-4.46-8-8.28V8.3l8-4 8 4v5.42c0 3.82-3.25 7.09-8 8.28z"/>
-                <path d="M9 14h6v2H9z"/>
-                <path d="M11 10h2v4h-2z"/>
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
               </svg>
             </div>
             <div>
-              <h3 className="text-lg font-bold">Royal Clinic Agent</h3>
-              <p className="text-sm text-blue-100">Collecting patient information and handling medical consultations.</p>
+              <h3 className="text-lg font-bold">
+                Motilal Oswal Agent
+              </h3>
+              <p className="text-sm text-blue-100">
+                Collecting customer information and handling investment account activation.
+              </p>
             </div>
           </div>
           <div className="text-center">
@@ -120,7 +126,7 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-md font-semibold text-gray-700 flex items-center">
               <span className="mr-2">📋</span>
-              Patient Information Collection
+              Customer Information Collection
             </h3>
             <button
               onClick={downloadData}
@@ -142,23 +148,20 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
           
           <div className="bg-white rounded-lg p-3 space-y-2 shadow-sm max-h-64 overflow-y-auto">
             {capturedData.map((dataPoint) => {
-              // Get the appropriate icon for each field
-              const getFieldIcon = (fieldId: string) => {
-                                 const iconMap: Record<string, string> = {
-                   'patient_name': '👤',
-                   'contact_number': '📱',
-                   'age': '📊',
-                   'gender': '⚧',
-                   'service_interest': '🏥',
-                   'specific_concern': '💭',
-                   'preferred_datetime': '📅',
-                   'doctor_preference': '👨‍⚕️',
-                   'source_channel': '🔍',
-                   'consent_channel': '✉️',
-                   'email_id': '📧'
+                             // Get the appropriate icon for each field
+               const getFieldIcon = (fieldId: string) => {
+                 const iconMap: Record<string, string> = {
+                   // Motilal Oswal fields - Professional Financial Emojis
+                   'customer_name': '👨‍💼',
+                   'ucc_number': '🆔',
+                   'confirm_email': '📧',
+                   'updated_email': '✉️',
+                   'confirm_brokerage': '💰',
+                   'updated_brokerage': '💵',
+                   'pms_interest': '📈'
                  };
-                return iconMap[fieldId] || '📝';
-              };
+                 return iconMap[fieldId] || '📝';
+               };
 
               return (
                 <div key={dataPoint.id} className="flex items-center justify-between text-gray-600 border-b border-gray-100 pb-2 last:border-b-0">
@@ -191,23 +194,23 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
           </div>
         </div>
 
-        {/* Royal Clinic Services */}
-        <div>
-          <h3 className="text-md font-semibold text-gray-700 mb-2 flex items-center">
-            <span className="mr-2">🏥</span>
-            Royal Clinic Services
-          </h3>
-          <div className="bg-white rounded-lg p-3 shadow-sm">
-            <p className="text-sm text-gray-500 mb-2">Available services:</p>
-            <div className="flex flex-wrap gap-2">
-              {['Cosmetic Surgery', 'Skin & Laser', 'Hair Restoration', 'Dental Aesthetics', 'Breast Surgery', 'Gynecology', 'Weight Loss', 'Home Healthcare'].map((service) => (
-                <span key={service} className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
-                  {service}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+                 {/* Services Section */}
+         <div>
+           <h3 className="text-md font-semibold text-gray-700 mb-2 flex items-center">
+             <span className="mr-2">💼</span>
+             Motilal Oswal Services
+           </h3>
+           <div className="bg-white rounded-lg p-3 shadow-sm">
+             <p className="text-sm text-gray-500 mb-2">Available services:</p>
+             <div className="flex flex-wrap gap-2">
+               {['Cash Segment Trading', 'F & O Trading', 'Commodity Trading', 'Currency Trading', 'Portfolio Management Services (PMS)', 'Value PMS Portfolio', 'Investment Advisory', 'Research & Analysis'].map((service) => (
+                 <span key={service} className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                   {service}
+                 </span>
+               ))}
+             </div>
+           </div>
+         </div>
 
         {/* Live Metrics */}
         <div>
@@ -232,42 +235,44 @@ const AgentVisualizer = ({ isExpanded, sessionStatus }: { isExpanded: boolean; s
           </div>
         </div>
 
-        {/* Demo Buttons for Testing */}
-        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-          <p className="text-sm text-yellow-700 mb-2 font-medium">Demo: Simulate Royal Clinic Data Capture</p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => captureDataPoint('patient_name', 'Ahmed Al Mansouri')}
-              className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
-            >
-              Patient Name
-            </button>
-            <button
-              onClick={() => captureDataPoint('contact_number', '+971 50 123 4567')}
-              className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
-            >
-              Contact Number
-            </button>
-            <button
-              onClick={() => captureDataPoint('age', '35')}
-              className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
-            >
-              Age
-            </button>
-            <button
-              onClick={() => captureDataPoint('service_interest', 'Cosmetic Surgery')}
-              className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
-            >
-              Service Interest
-            </button>
-            <button
-              onClick={() => captureDataPoint('preferred_datetime', 'Tomorrow 2 PM')}
-              className="text-xs bg-blue-500 text-white px-2 py-1 rounded"
-            >
-              Preferred Time
-            </button>
-          </div>
-        </div>
+                 {/* Demo Buttons for Testing */}
+         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+           <p className="text-sm text-yellow-700 mb-2 font-medium">
+             Demo: Simulate Motilal Oswal Data Capture
+           </p>
+           <div className="flex flex-wrap gap-2">
+             <button
+               onClick={() => captureDataPoint('customer_name', 'Prashant Kumar')}
+               className="text-xs bg-green-500 text-white px-2 py-1 rounded"
+             >
+               👨‍💼 Customer Name
+             </button>
+             <button
+               onClick={() => captureDataPoint('ucc_number', 'XYZ123')}
+               className="text-xs bg-green-500 text-white px-2 py-1 rounded"
+             >
+               🆔 UCC Number
+             </button>
+             <button
+               onClick={() => captureDataPoint('confirm_email', 'Yes, correct')}
+               className="text-xs bg-green-500 text-white px-2 py-1 rounded"
+             >
+               📧 Email Confirmation
+             </button>
+             <button
+               onClick={() => captureDataPoint('confirm_brokerage', 'Yes, correct')}
+               className="text-xs bg-green-500 text-white px-2 py-1 rounded"
+             >
+               💰 Brokerage Confirmation
+             </button>
+             <button
+               onClick={() => captureDataPoint('pms_interest', 'Yes, interested')}
+               className="text-xs bg-green-500 text-white px-2 py-1 rounded"
+             >
+               📈 PMS Interest
+             </button>
+           </div>
+         </div>
       </div>
     </div>
   );
